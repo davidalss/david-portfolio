@@ -1,26 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b0b18;
-  --surface: #141428;
-  --surface-elevated: #19192f;
-  --foreground: #fafaff;
-  --muted-foreground: #a5a8c4;
-  --border: rgba(250, 250, 255, 0.14);
-  --klein-blue: #0000f2;
-  --electric-blue: #4f6bff;
+  --background: #050505;
+  --surface: #0f0f0f;
+  --surface-elevated: #161616;
+  --foreground: #ffffff;
+  --muted-foreground: #a1a1aa;
+  --border: rgba(255, 255, 255, 0.1);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #0b0b18;
-  color: #fafaff;
+  background-color: #050505;
+  color: #ffffff;
 }
 
 body {
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  background-color: #0b0b18;
-  color: #fafaff;
+  background-color: #050505;
+  color: #ffffff;
   overflow-x: hidden;
 }
 
