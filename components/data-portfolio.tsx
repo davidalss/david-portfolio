@@ -238,7 +238,7 @@ const PROJECTS = [
     description:
       "Interface monocromática escura inspirada no design system Geist/Vercel, com foco em performance (60fps), transições suaves no scroll, métricas técnicas e arquitetura enxuta em Next.js App Router.",
     stack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Framer Motion", "Geist"],
-    liveUrl: "https://portifolio-azure-seven-36.vercel.app",
+    liveUrl: "https://davidalisson.vercel.app",
     repoUrl: "https://github.com/davidalss/david-portfolio",
   },
   {
