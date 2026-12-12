@@ -1,51 +1,60 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, JetBrains_Mono, Playfair_Display, Space_Grotesk, Source_Code_Pro } from "next/font/google"
+import { Outfit, Work_Sans, Playfair_Display, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 
-const inter = Inter({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["500", "600", "700"],
+  variable: "--font-outfit",
+  display: "swap",
+})
+
+const workSans = Work_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-work",
+  display: "swap",
+})
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-serif",
   display: "swap",
 })
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-mono",
   display: "swap",
 })
 
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-})
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-grotesk",
-  display: "swap",
-})
-
-const sourceCodePro = Source_Code_Pro({
-  subsets: ["latin"],
-  variable: "--font-code",
-  display: "swap",
-})
-
 export const metadata: Metadata = {
-  title: "David Pedro - Full-Stack Developer & IT Analyst",
+  title: "David Pedro — Analista de Dados Pleno | BI, ETL, Lakehouse & Automação",
   description:
-    "Full-Stack Developer specializing in automation, web development, and quality systems. Building modern web applications with React, Node.js, and more.",
-  keywords: ["Full-Stack Developer", "Web Development", "React", "Node.js", "Automation", "Quality Systems"],
+    "Analista de Dados Pleno em Curitiba - PR. Engenharia de pipelines ETL/ELT, arquitetura Lakehouse, Power BI, Qlik, RPA, APIs REST, Docker e CI/CD.",
+  keywords: [
+    "Analista de Dados Pleno",
+    "Engenharia de Dados",
+    "Python",
+    "SQL",
+    "Databricks",
+    "Lakehouse",
+    "Power BI",
+    "Qlik",
+    "RPA",
+    "Docker",
+    "CI/CD",
+  ],
   authors: [{ name: "David Pedro" }],
   openGraph: {
-    title: "David Pedro - Full-Stack Developer",
-    description: "Full-Stack Developer specializing in automation and web development",
+    title: "David Pedro — Analista de Dados Pleno",
+    description:
+      "Pipelines de dados, arquitetura Lakehouse, BI executivo, RPA via APIs REST e serviços em Docker com CI/CD.",
     type: "website",
   },
-    generator: 'v0.app'
 }
 
 export default function RootLayout({
@@ -54,45 +63,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${jetbrainsMono.variable} ${playfairDisplay.variable} ${spaceGrotesk.variable} ${sourceCodePro.variable} antialiased`} suppressHydrationWarning>
-      <body>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <main className="min-h-screen">{children}</main>
-        </ThemeProvider>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              // Remove Next.js development indicators
-              (function() {
-                const removeElements = () => {
-                  const elements = [
-                    '#__next-build-watcher',
-                    '[data-nextjs-scroll-focus-boundary]',
-                    '[data-nextjs-dialog-overlay]',
-                    '[data-nextjs-toast]',
-                    '[data-nextjs-portal]',
-                    '.nextjs-container-build-error',
-                    '.nextjs-container-build-error-header'
-                  ];
-                  
-                  elements.forEach(selector => {
-                    const element = document.querySelector(selector);
-                    if (element) {
-                      element.remove();
-                    }
-                  });
-                };
-                
-                // Remove immediately
-                removeElements();
-                
-                // Remove on DOM changes
-                const observer = new MutationObserver(removeElements);
-                observer.observe(document.body, { childList: true, subtree: true });
-              })();
-            `,
-          }}
-        />
+    <html
+      lang="pt-BR"
+      className={`${outfit.variable} ${workSans.variable} ${playfair.variable} ${jetbrainsMono.variable} scroll-smooth`}
+    >
+      <body className="bg-[#120E0B] text-[#F5EFE6] antialiased selection:bg-[#F37021]/30 selection:text-[#F5EFE6]">
+        {children}
       </body>
     </html>
   )

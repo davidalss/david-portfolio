@@ -1,5 +1,5 @@
-import { SpacePortfolioEnhanced } from "@/components/space-portfolio-enhanced"
+import { EditorialPortfolio } from "@/components/editorial-portfolio"
 
 export default function HomePage() {
-  return <SpacePortfolioEnhanced />
+  return <EditorialPortfolio />
 }
