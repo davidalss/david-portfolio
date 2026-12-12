@@ -5,28 +5,24 @@ import "./globals.css"
 
 const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   variable: "--font-outfit",
   display: "swap",
 })
 
 const workSans = Work_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-work",
   display: "swap",
 })
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-serif",
   display: "swap",
 })
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-mono",
   display: "swap",
 })
