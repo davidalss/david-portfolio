@@ -99,7 +99,7 @@ export function Fixed3DPortfolio() {
               </div>
               <div>
                 <h1 className="text-white font-semibold text-lg tracking-tight">
-                  David Alisson
+                  David Pedro
                 </h1>
                 <p className="text-gray-400 text-xs uppercase tracking-wider">
                   Full-Stack Developer
@@ -769,7 +769,7 @@ export function Fixed3DPortfolio() {
                 </div>
                 <div>
                   <h3 className="text-white font-semibold text-xl tracking-tight">
-                    David Alisson
+                    David Pedro
                   </h3>
                   <p className="text-gray-400 text-sm uppercase tracking-wider">
                     Full-Stack Developer
@@ -851,7 +851,7 @@ export function Fixed3DPortfolio() {
           <div className="py-6 border-t border-gray-800 mt-16">
             <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
               <p className="text-gray-400 text-sm">
-                © 2024 David Alisson Sarapião Pedro. All rights reserved.
+                © 2024 David Pedro. All rights reserved.
               </p>
               <div className="flex items-center space-x-6">
                 <p className="text-gray-400 text-sm">

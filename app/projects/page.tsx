@@ -2,7 +2,7 @@ import { ProjectsGrid } from "@/components/projects-grid"
 import { ProjectsHero } from "@/components/projects-hero"
 
 export const metadata = {
-  title: "Projects - David Alisson",
+  title: "Projects - David Pedro",
   description: "Explore my portfolio of web applications, automation tools, and quality systems.",
 }
 

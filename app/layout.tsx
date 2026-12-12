@@ -35,13 +35,13 @@ const sourceCodePro = Source_Code_Pro({
 })
 
 export const metadata: Metadata = {
-  title: "David Alisson - Full-Stack Developer & IT Analyst",
+  title: "David Pedro - Full-Stack Developer & IT Analyst",
   description:
     "Full-Stack Developer specializing in automation, web development, and quality systems. Building modern web applications with React, Node.js, and more.",
   keywords: ["Full-Stack Developer", "Web Development", "React", "Node.js", "Automation", "Quality Systems"],
-  authors: [{ name: "David Alisson Sarapião Pedro" }],
+  authors: [{ name: "David Pedro" }],
   openGraph: {
-    title: "David Alisson - Full-Stack Developer",
+    title: "David Pedro - Full-Stack Developer",
     description: "Full-Stack Developer specializing in automation and web development",
     type: "website",
   },

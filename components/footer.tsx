@@ -7,7 +7,7 @@ export function Footer() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <h3 className="text-lg font-bold gradient-text mb-4">David Alisson</h3>
+            <h3 className="text-lg font-bold gradient-text mb-4">David Pedro</h3>
             <p className="text-sm text-foreground-muted leading-relaxed">
               Full-Stack Developer specializing in automation, web development, and quality systems.
             </p>
@@ -67,7 +67,7 @@ export function Footer() {
                 <Mail className="h-5 w-5" />
                 <span className="sr-only">Email</span>
               </a>
-              <a href="tel:+5541991152861" className="text-foreground-muted hover:text-primary transition-colors">
+              <a href="mailto:david.alisson92@outlook.com" className="text-foreground-muted hover:text-primary transition-colors">
                 <Phone className="h-5 w-5" />
                 <span className="sr-only">Phone</span>
               </a>
@@ -77,7 +77,7 @@ export function Footer() {
 
         <div className="mt-8 pt-8 border-t border-border">
           <p className="text-sm text-foreground-subtle text-center">
-            © {new Date().getFullYear()} David Alisson. Built with Next.js and Tailwind CSS.
+            © {new Date().getFullYear()} David Pedro. Built with Next.js and Tailwind CSS.
           </p>
         </div>
       </div>

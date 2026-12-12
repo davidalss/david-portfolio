@@ -3,7 +3,7 @@ import { BlogGrid } from "@/components/blog-grid"
 import { getAllPosts } from "@/lib/blog"
 
 export const metadata = {
-  title: "Blog - David Alisson",
+  title: "Blog - David Pedro",
   description: "Thoughts on web development, automation, and software engineering.",
 }
 

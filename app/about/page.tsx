@@ -5,7 +5,7 @@ import { Education } from "@/components/education"
 import { Languages } from "@/components/languages"
 
 export const metadata = {
-  title: "About - David Alisson",
+  title: "About - David Pedro",
   description: "Learn more about my experience, skills, and background in full-stack development and automation.",
 }
 

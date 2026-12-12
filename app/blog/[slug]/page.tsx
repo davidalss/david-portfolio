@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
   }
 
   return {
-    title: `${post.title} - David Alisson`,
+    title: `${post.title} - David Pedro`,
     description: post.excerpt,
   }
 }

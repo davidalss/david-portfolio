@@ -14,13 +14,13 @@ const contactDetails = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+55 (41) 99115-2861",
-    href: "tel:+5541991152861",
+    value: "Curitiba - PR",
+    href: "mailto:david.alisson92@outlook.com",
   },
   {
     icon: MapPin,
     label: "Location",
-    value: "São José dos Pinhais, PR - Brazil",
+    value: "Curitiba, PR - Brazil",
     href: null,
   },
 ]

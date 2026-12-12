@@ -1875,7 +1875,7 @@ export function SpacePortfolioEnhanced() {
                 
                 <div className="border-t border-white/10 mt-4 sm:mt-6 pt-3 sm:pt-4 text-center">
                   <p className="text-gray-400 text-[10px] sm:text-xs font-light">
-                    © 2025 David Alisson. All rights reserved.
+                    © 2025 David Pedro. All rights reserved.
                   </p>
                 </div>
               </div>

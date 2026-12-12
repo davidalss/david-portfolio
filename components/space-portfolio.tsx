@@ -870,7 +870,7 @@ export function SpacePortfolio() {
           <div className="py-6 border-t border-white/10 mt-16">
             <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
               <p className="text-gray-400 text-sm font-light">
-                © 2024 David Alisson Sarapião Pedro. All rights reserved.
+                © 2024 David Pedro. All rights reserved.
               </p>
               <div className="flex items-center space-x-6">
                 <p className="text-gray-400 text-sm font-light">

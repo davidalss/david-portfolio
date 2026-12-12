@@ -1,6 +1,6 @@
-# David Alisson - Portfolio
+# David Pedro - Portfolio
 
-Portfolio profissional de David Alisson Sarapião Pedro, Analista de TI & Desenvolvedor Full-Stack.
+Portfolio profissional de David Pedro, Analista de TI & Desenvolvedor Full-Stack.
 
 ## 🚀 Deploy no Vercel
 
@@ -103,7 +103,7 @@ O projeto está configurado com:
 
 ## 📄 Licença
 
-© 2025 David Alisson. All rights reserved.
+© 2025 David Pedro. All rights reserved.
 
 ## 📞 Contato
 

@@ -48,7 +48,7 @@ export function PremiumHeader() {
             </div>
             <div>
               <h1 className="text-white font-grotesk font-semibold text-lg tracking-tight">
-                David Alisson
+                David Pedro
               </h1>
               <p className="text-gray-400 text-xs font-code uppercase tracking-wider">
                 Full-Stack Developer

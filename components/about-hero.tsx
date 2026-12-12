@@ -20,7 +20,7 @@ export function AboutHero() {
             <div className="flex flex-wrap gap-4 mb-8">
               <div className="flex items-center gap-2 text-foreground-muted">
                 <MapPin className="h-4 w-4 text-primary" />
-                <span className="text-sm">São José dos Pinhais, PR</span>
+                <span className="text-sm">Curitiba, PR</span>
               </div>
               <div className="flex items-center gap-2 text-foreground-muted">
                 <Briefcase className="h-4 w-4 text-primary" />

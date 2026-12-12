@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/contact-form"
 import { ContactInfo } from "@/components/contact-info"
 
 export const metadata = {
-  title: "Contact - David Alisson",
+  title: "Contact - David Pedro",
   description: "Get in touch for opportunities, collaborations, or just to say hello.",
 }
 

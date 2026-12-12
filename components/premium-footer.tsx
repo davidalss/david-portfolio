@@ -64,7 +64,7 @@ export function PremiumFooter() {
                 </div>
                 <div>
                   <h3 className="text-white font-grotesk font-semibold text-xl tracking-tight">
-                    David Alisson
+                    David Pedro
                   </h3>
                   <p className="text-gray-400 text-sm font-code uppercase tracking-wider">
                     Full-Stack Developer
@@ -173,7 +173,7 @@ export function PremiumFooter() {
         >
           <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
             <p className="text-gray-400 text-sm font-inter">
-              © {currentYear} David Alisson Sarapião Pedro. All rights reserved.
+              © {currentYear} David Pedro. All rights reserved.
             </p>
             <div className="flex items-center space-x-6">
               <p className="text-gray-400 text-sm font-inter">
