@@ -16,19 +16,21 @@ import {
   GraduationCap,
   Layers,
   Linkedin,
+  Lock,
   Mail,
   MapPin,
+  ShieldCheck,
   TrendingDown,
   Workflow,
 } from "lucide-react"
 
 const NAV_ITEMS = [
-  { id: "inicio", label: "Início" },
-  { id: "atuacao", label: "Atuação" },
-  { id: "tecnologias", label: "Tecnologias" },
-  { id: "trajetoria", label: "Trajetória" },
-  { id: "projetos", label: "Projetos" },
-  { id: "contato", label: "Contato" },
+  { id: "inicio", label: "INÍCIO" },
+  { id: "atuacao", label: "ATUAÇÃO" },
+  { id: "tecnologias", label: "TECNOLOGIAS" },
+  { id: "trajetoria", label: "TRAJETÓRIA" },
+  { id: "projetos", label: "PROJETOS" },
+  { id: "contato", label: "CONTATO" },
 ]
 
 const KPI_METRICS = [
@@ -182,32 +184,73 @@ const EXPERIENCES = [
   },
 ]
 
-const PROJECTS = [
+type ProjectVisualKey = "barber" | "psicologia" | "qualidade" | "hub_rpa" | "hub_rd"
+
+interface ProjectItem {
+  id: ProjectVisualKey
+  badge: string
+  accessType: "public" | "commercial" | "confidential"
+  accessNote?: string
+  title: string
+  description: string
+  stack: string[]
+  liveUrl?: string
+  repoUrl?: string
+  spanTwo?: boolean
+}
+
+const PROJECTS: ProjectItem[] = [
   {
-    badge: "Produção · Showcase Público",
-    title: "Andrade Barber — Agendamentos & APIs",
+    id: "hub_rpa",
+    badge: "CASE CORPORATIVO · CONFIDENCIAL",
+    accessType: "confidential",
+    accessNote: "Código e telas restritos por confidencialidade corporativa",
+    title: "HUB RPA — Plataforma Corporativa de Automação & Dados",
     description:
-      "Sistema web completo com cálculo dinâmico de disponibilidade, planos recorrentes, webhooks de pagamento (sandbox, PagBank e Mercado Pago), bot WhatsApp e PWA. Repositório público sanitizado sem back-office administrativo.",
+      "Plataforma multi-container em produção reunindo coleta automatizada (RPA + APIs REST em sistemas derivados de SAP/MES), pipelines ETL em MySQL/Python, observabilidade de logs/uptime e esteira CI/CD com deploy seguro.",
+    stack: ["Python", "Flask", "FastAPI", "React", "Playwright", "APIs REST", "MySQL", "Docker", "Nginx", "CI/CD"],
+    spanTwo: true,
+  },
+  {
+    id: "hub_rd",
+    badge: "CASE CORPORATIVO · CONFIDENCIAL",
+    accessType: "confidential",
+    accessNote: "Arquitetura sanitizada · sem dados internos",
+    title: "HUB R&D — Dados de Desenvolvimento & Qualidade",
+    description:
+      "Centralização analítica para Engenharia, P&D e Qualidade: ingestão automatizada de indicadores, acompanhamento de planos de ação, rastreabilidade de campo e relatórios executivos.",
+    stack: ["Python", "SQL", "Lakehouse", "Power BI", "Qlik", "Automação"],
+  },
+  {
+    id: "qualidade",
+    badge: "PRODUTO PRIVADO · FERRAMENTA PAGA",
+    accessType: "commercial",
+    accessNote: "Ferramenta comercial privada — demonstração sob consulta",
+    title: "Plataforma de Controle de Qualidade (SaaS)",
+    description:
+      "Aplicação full-stack independente para gestão industrial da qualidade: controle de inspeções, não conformidades (RNCs), planos de ação, auditorias, dashboards operacionais e arquitetura containerizada.",
+    stack: ["Full-Stack", "TypeScript", "Backend API", "Docker Compose", "SQL", "Biome"],
+  },
+  {
+    id: "barber",
+    badge: "PÚBLICO · DEMO AO VIVO",
+    accessType: "public",
+    title: "Andrade Barber — Agendamentos, Planos & APIs",
+    description:
+      "Sistema web completo com cálculo dinâmico de disponibilidade, planos mensais recorrentes, webhooks de pagamento (sandbox, PagBank e Mercado Pago), bot WhatsApp e PWA. Repositório público sanitizado sem back-office.",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Docker", "Webhooks"],
     liveUrl: "https://andrade-barber-showcase.vercel.app",
     repoUrl: "https://github.com/davidalss/andrade-barber-showcase",
   },
   {
-    badge: "Web · Performance 60fps",
-    title: "Portfólio de Dados (Este Site)",
+    id: "psicologia",
+    badge: "PÚBLICO · EM EVOLUÇÃO",
+    accessType: "public",
+    title: "Site Profissional de Psicologia (Sandra Lopes)",
     description:
-      "Interface monocromática escura com tipografia Geist, fluxo 100% por scroll, animações leves aceleradas por GPU e métricas reais de atuação em dados.",
-    stack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Framer Motion", "Geist"],
-    liveUrl: "https://davidalisson.vercel.app",
-    repoUrl: "https://github.com/davidalss/david-portfolio",
-  },
-  {
-    badge: "GitHub · Engenharia de Dados",
-    title: "Repositórios & Perfil Técnico",
-    description:
-      "Código aberto, automações e próximos projetos de portfólio em engenharia de dados (pipeline Lakehouse Medallion com Docker + Pytest + GitHub Actions e benchmark RPA → API REST).",
-    stack: ["Python", "SQL", "Lakehouse", "Playwright", "Docker", "GitHub Actions"],
-    repoUrl: "https://github.com/davidalss",
+      "Plataforma institucional moderna voltada a atendimento clínico, apresentação de especialidades, conversão de agendamentos e performance responsiva em Next.js + Tailwind CSS.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "SEO"],
+    liveUrl: "https://sandralopes.vercel.app",
   },
 ]
 
@@ -244,29 +287,194 @@ const reveal = {
   visible: { opacity: 1, y: 0 },
 }
 
-/* Subtle topographic monochrome wave background inspired by nayetdet.dev */
+/* Looping animated topographic monochrome wave background (Hero) */
 function WaveBackground() {
-  const lines = Array.from({ length: 18 }, (_, i) => i)
+  const lines = Array.from({ length: 16 }, (_, i) => i)
   return (
-    <svg
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]"
-      viewBox="0 0 1440 900"
-      preserveAspectRatio="none"
-      fill="none"
-    >
-      {lines.map((i) => {
-        const y = 30 + i * 52
-        return (
-          <path
-            key={i}
-            d={`M -60 ${y} C 280 ${y - 42}, 520 ${y + 42}, 860 ${y - 12} C 1120 ${y - 54}, 1300 ${y + 24}, 1500 ${y - 28}`}
-            stroke="white"
-            strokeWidth="1"
-          />
-        )
-      })}
-    </svg>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* Layer 1: primary gentle drifting waves */}
+      <svg
+        className="animate-wave-slow absolute -left-[6%] top-0 h-full w-[112%] opacity-[0.17]"
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        {lines.map((i) => {
+          const y = 24 + i * 56
+          return (
+            <path
+              key={`w1-${i}`}
+              d={`M -80 ${y} C 260 ${y - 46}, 540 ${y + 46}, 880 ${y - 14} C 1180 ${y - 58}, 1380 ${y + 30}, 1680 ${y - 24}`}
+              stroke="white"
+              strokeWidth="1"
+            />
+          )
+        })}
+      </svg>
+
+      {/* Layer 2: secondary counter-phase waves for organic depth */}
+      <svg
+        className="animate-wave-alt absolute -left-[4%] top-0 h-full w-[110%] opacity-[0.08]"
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        {lines.filter((_, i) => i % 2 === 0).map((i) => {
+          const y = 52 + i * 56
+          return (
+            <path
+              key={`w2-${i}`}
+              d={`M -80 ${y} C 320 ${y + 38}, 640 ${y - 38}, 980 ${y + 18} C 1260 ${y + 48}, 1440 ${y - 24}, 1680 ${y + 20}`}
+              stroke="white"
+              strokeWidth="0.9"
+            />
+          )
+        })}
+      </svg>
+    </div>
+  )
+}
+
+/* Clean monochrome visual previews / sanitized architecture diagrams for each project card */
+function ProjectVisual({ id }: { id: ProjectVisualKey }) {
+  if (id === "hub_rpa") {
+    return (
+      <div className="relative mb-5 overflow-hidden rounded-lg border border-white/10 bg-[#070707] p-4">
+        <div className="mb-2 flex items-center justify-between font-mono-data text-[10px] text-zinc-500">
+          <span>DOCKER STACK · ARCHITECTURE DIAGRAM (SANITIZED)</span>
+          <span className="text-zinc-400">MULTI-CONTAINER</span>
+        </div>
+        <svg viewBox="0 0 540 112" className="h-24 w-full" fill="none">
+          <rect x="6" y="18" width="102" height="76" rx="6" fill="#121212" stroke="rgba(255,255,255,0.16)" />
+          <text x="16" y="42" fill="#FFFFFF" fontSize="10" fontWeight="600" fontFamily="sans-serif">SAP / MES</text>
+          <text x="16" y="58" fill="#A1A1AA" fontSize="8.5" fontFamily="monospace">APIs REST</text>
+          <text x="16" y="74" fill="#71717A" fontSize="8" fontFamily="monospace">RPA Playwright</text>
+
+          <path d="M 108 56 L 142 56" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2" strokeDasharray="3 3" />
+          <polygon points="142,52 149,56 142,60" fill="rgba(255,255,255,0.5)" />
+
+          <rect x="150" y="14" width="124" height="84" rx="6" fill="#161616" stroke="rgba(255,255,255,0.28)" />
+          <text x="162" y="38" fill="#FFFFFF" fontSize="10" fontWeight="600" fontFamily="sans-serif">HUB CORE</text>
+          <text x="162" y="54" fill="#D4D4D8" fontSize="8.5" fontFamily="monospace">Nginx · Flask</text>
+          <text x="162" y="69" fill="#A1A1AA" fontSize="8.5" fontFamily="monospace">FastAPI · React</text>
+          <text x="162" y="84" fill="#71717A" fontSize="8" fontFamily="monospace">CI/CD + Tests</text>
+
+          <path d="M 274 56 L 308 56" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2" strokeDasharray="3 3" />
+          <polygon points="308,52 315,56 308,60" fill="rgba(255,255,255,0.5)" />
+
+          <rect x="316" y="18" width="96" height="76" rx="6" fill="#121212" stroke="rgba(255,255,255,0.16)" />
+          <text x="326" y="42" fill="#FFFFFF" fontSize="10" fontWeight="600" fontFamily="sans-serif">STORAGE</text>
+          <text x="326" y="58" fill="#A1A1AA" fontSize="8.5" fontFamily="monospace">MySQL 8.4</text>
+          <text x="326" y="74" fill="#71717A" fontSize="8" fontFamily="monospace">Migrations</text>
+
+          <path d="M 412 56 L 434 56" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2" strokeDasharray="3 3" />
+          <polygon points="434,52 441,56 434,60" fill="rgba(255,255,255,0.5)" />
+
+          <rect x="442" y="18" width="92" height="76" rx="6" fill="#121212" stroke="rgba(255,255,255,0.16)" />
+          <text x="452" y="42" fill="#FFFFFF" fontSize="10" fontWeight="600" fontFamily="sans-serif">OPS &amp; BI</text>
+          <text x="452" y="58" fill="#A1A1AA" fontSize="8.5" fontFamily="monospace">Logs / Uptime</text>
+          <text x="452" y="74" fill="#71717A" fontSize="8" fontFamily="monospace">Power BI</text>
+        </svg>
+      </div>
+    )
+  }
+
+  if (id === "hub_rd") {
+    return (
+      <div className="relative mb-5 overflow-hidden rounded-lg border border-white/10 bg-[#070707] p-4">
+        <div className="mb-2 flex items-center justify-between font-mono-data text-[10px] text-zinc-500">
+          <span>R&amp;D ANALYTICS FLOW</span>
+          <span className="text-zinc-400">SANITIZED</span>
+        </div>
+        <svg viewBox="0 0 260 112" className="h-24 w-full" fill="none">
+          <rect x="8" y="16" width="244" height="22" rx="4" fill="#121212" stroke="rgba(255,255,255,0.14)" />
+          <text x="18" y="31" fill="#D4D4D8" fontSize="9" fontFamily="monospace">INGESTÃO · R&amp;D + DQA + CAMPO</text>
+          <rect x="8" y="46" width="244" height="22" rx="4" fill="#161616" stroke="rgba(255,255,255,0.22)" />
+          <text x="18" y="61" fill="#FFFFFF" fontSize="9" fontFamily="monospace">LAKEHOUSE · TRATAMENTO &amp; REGRAS</text>
+          <rect x="8" y="76" width="244" height="22" rx="4" fill="#121212" stroke="rgba(255,255,255,0.14)" />
+          <text x="18" y="91" fill="#A1A1AA" fontSize="9" fontFamily="monospace">SERVING · KPIs, CUSTOS &amp; AÇÕES</text>
+        </svg>
+      </div>
+    )
+  }
+
+  if (id === "qualidade") {
+    return (
+      <div className="relative mb-5 overflow-hidden rounded-lg border border-white/10 bg-[#070707] p-4">
+        <div className="mb-2 flex items-center justify-between font-mono-data text-[10px] text-zinc-500">
+          <span>QUALITY SAAS · UI PREVIEW</span>
+          <span className="text-zinc-400">DEMO MOCK</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <div className="rounded border border-white/10 bg-[#121212] p-2.5">
+            <div className="font-mono-data text-[9px] text-zinc-500">INSPEÇÕES</div>
+            <div className="mt-1 font-mono-data text-sm font-semibold text-white">98.4%</div>
+            <div className="mt-1.5 h-1 w-full rounded bg-white/10">
+              <div className="h-1 w-[92%] rounded bg-white" />
+            </div>
+          </div>
+          <div className="rounded border border-white/10 bg-[#121212] p-2.5">
+            <div className="font-mono-data text-[9px] text-zinc-500">RNCs ABERTAS</div>
+            <div className="mt-1 font-mono-data text-sm font-semibold text-white">12</div>
+            <div className="mt-1.5 h-1 w-full rounded bg-white/10">
+              <div className="h-1 w-[38%] rounded bg-zinc-400" />
+            </div>
+          </div>
+          <div className="rounded border border-white/10 bg-[#121212] p-2.5">
+            <div className="font-mono-data text-[9px] text-zinc-500">AUDITORIAS</div>
+            <div className="mt-1 font-mono-data text-sm font-semibold text-white">ISO OK</div>
+            <div className="mt-1.5 h-1 w-full rounded bg-white/10">
+              <div className="h-1 w-[84%] rounded bg-white" />
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (id === "barber") {
+    return (
+      <div className="relative mb-5 overflow-hidden rounded-lg border border-white/10 bg-[#070707] p-4">
+        <div className="mb-2 flex items-center justify-between font-mono-data text-[10px] text-zinc-500">
+          <span>BOOKING ENGINE · NEXT.JS + PRISMA</span>
+          <span className="text-white">LIVE</span>
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between rounded border border-white/10 bg-[#121212] px-3 py-2 text-[11px]">
+            <span className="text-zinc-200">Agendamento Dinâmico · Slots em Tempo Real</span>
+            <span className="font-mono-data text-zinc-400">09:00 – 20:00</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-[10px]">
+            <div className="rounded border border-white/10 bg-[#121212] px-2.5 py-1.5 font-mono-data text-zinc-400">
+              Webhooks · Pagamentos
+            </div>
+            <div className="rounded border border-white/10 bg-[#121212] px-2.5 py-1.5 font-mono-data text-zinc-400">
+              Bot WhatsApp + PWA
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="relative mb-5 overflow-hidden rounded-lg border border-white/10 bg-[#070707] p-4">
+      <div className="mb-2 flex items-center justify-between font-mono-data text-[10px] text-zinc-500">
+        <span>WEB INSTITUCIONAL · NEXT.JS</span>
+        <span className="text-white">LIVE</span>
+      </div>
+      <div className="rounded border border-white/10 bg-[#121212] p-3">
+        <div className="font-mono-data text-[10px] text-zinc-400">sandralopes.vercel.app</div>
+        <div className="mt-1 text-xs font-medium text-white">
+          Atendimento Clínico · Especialidades · Agendamento
+        </div>
+        <div className="mt-2 flex gap-1.5">
+          <span className="h-1.5 w-12 rounded-full bg-white/70" />
+          <span className="h-1.5 w-8 rounded-full bg-white/25" />
+          <span className="h-1.5 w-6 rounded-full bg-white/15" />
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -310,7 +518,7 @@ export function DataPortfolio() {
         className="fixed top-0 right-0 left-0 z-[70] h-[2px] origin-left bg-white/80"
       />
 
-      {/* Cinematic Intro Splash Animation (nayetdet.dev inspired) */}
+      {/* Cinematic Intro Splash Animation */}
       <AnimatePresence>
         {showIntro && (
           <motion.div
@@ -337,11 +545,11 @@ export function DataPortfolio() {
         )}
       </AnimatePresence>
 
-      {/* Floating Centered Pill Navbar (exact nayetdet.dev pattern) */}
+      {/* Floating Centered Pill Navbar — UPPERCASE, NO DOTS */}
       <header className="fixed top-5 right-0 left-0 z-50 flex justify-center px-4">
         <nav
           aria-label="Navegação principal"
-          className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0D0D0D]/85 px-3 py-2 shadow-2xl backdrop-blur-md sm:gap-2 sm:px-5"
+          className="flex items-center gap-1 rounded-full border border-white/12 bg-[#0D0D0D]/85 px-3 py-2.5 shadow-2xl backdrop-blur-md sm:gap-2 sm:px-5"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id
@@ -349,23 +557,25 @@ export function DataPortfolio() {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`relative flex flex-col items-center px-2.5 py-1 text-xs font-medium transition-colors sm:text-[13px] ${
+                className={`relative px-2.5 py-1 text-[10px] font-medium tracking-[0.14em] uppercase transition-colors sm:text-[11px] ${
                   isActive ? "text-white" : "text-zinc-400 hover:text-zinc-200"
                 }`}
               >
                 <span>{item.label}</span>
-                <span
-                  className={`mt-1 h-1 w-1 rounded-full transition-all ${
-                    isActive ? "scale-100 bg-white" : "scale-75 bg-zinc-700"
-                  }`}
-                />
+                {isActive && (
+                  <motion.span
+                    layoutId="navActiveLine"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute right-2.5 bottom-0 left-2.5 h-[1.5px] bg-white"
+                  />
+                )}
               </a>
             )
           })}
         </nav>
       </header>
 
-      {/* FULL-VIEWPORT HERO (nayetdet.dev centered display + subtle waves + bottom-left social rail) */}
+      {/* SECTION 1: FULL-VIEWPORT HERO WITH LOOPING WAVES */}
       <section
         id="inicio"
         className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden border-b border-white/10 px-6 text-center"
@@ -411,7 +621,7 @@ export function DataPortfolio() {
           </motion.p>
         </div>
 
-        {/* Bottom-left vertical social rail (exact nayetdet.dev detail) */}
+        {/* Bottom-left vertical social rail */}
         <motion.div
           initial={{ opacity: 0, x: -12 }}
           animate={{ opacity: 1, x: 0 }}
@@ -461,9 +671,10 @@ export function DataPortfolio() {
         </motion.a>
       </section>
 
-      <main className="mx-auto max-w-5xl px-6">
-        {/* 01 · DADOS EM NÚMEROS + ATUAÇÃO (100% VISÍVEL NO SCROLL, ZERO ABAS) */}
-        <section id="atuacao" className="border-b border-white/10 py-20 md:py-28">
+      {/* SECTION 2: ATUAÇÃO & INDICADORES (Custom Dot-Grid Telemetry Background) */}
+      <section id="atuacao" className="relative overflow-hidden border-b border-white/10 py-20 md:py-28">
+        <div aria-hidden="true" className="bg-section-dots pointer-events-none absolute inset-0" />
+        <div className="relative z-10 mx-auto max-w-5xl px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -491,7 +702,7 @@ export function DataPortfolio() {
                   viewport={{ once: true, amount: 0.2 }}
                   variants={reveal}
                   transition={{ duration: 0.45, delay: idx * 0.07 }}
-                  className="rounded-xl border border-white/10 bg-[#0F0F0F] p-5 transition-colors hover:border-white/25"
+                  className="rounded-xl border border-white/10 bg-[#0D0D0D]/90 p-5 backdrop-blur-sm transition-colors hover:border-white/25"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono-data text-2xl font-semibold text-white sm:text-3xl">
@@ -513,7 +724,7 @@ export function DataPortfolio() {
             viewport={{ once: true, amount: 0.2 }}
             variants={reveal}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-6 rounded-xl border border-white/10 bg-[#0F0F0F] p-6"
+            className="mt-6 rounded-xl border border-white/10 bg-[#0D0D0D]/90 p-6 backdrop-blur-sm"
           >
             <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
               <span className="font-mono-data text-xs text-zinc-400">
@@ -544,7 +755,7 @@ export function DataPortfolio() {
             </div>
           </motion.div>
 
-          {/* 4 Pillars Grid — ALL visible on scroll, zero hidden tabs */}
+          {/* 4 Pillars Grid */}
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             {PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon
@@ -556,7 +767,7 @@ export function DataPortfolio() {
                   viewport={{ once: true, amount: 0.2 }}
                   variants={reveal}
                   transition={{ duration: 0.45, delay: idx * 0.07 }}
-                  className="rounded-xl border border-white/10 bg-[#0F0F0F] p-6 transition-colors hover:border-white/25"
+                  className="rounded-xl border border-white/10 bg-[#0D0D0D]/90 p-6 backdrop-blur-sm transition-colors hover:border-white/25"
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#050505] text-white">
@@ -579,10 +790,17 @@ export function DataPortfolio() {
               )
             })}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 02 · TECNOLOGIAS */}
-        <section id="tecnologias" className="border-b border-white/10 py-20 md:py-28">
+      {/* SECTION 3: TECNOLOGIAS (Custom Mesh Grid + Top Spotlight) */}
+      <section id="tecnologias" className="relative overflow-hidden border-b border-white/10 py-20 md:py-28">
+        <div aria-hidden="true" className="bg-section-mesh pointer-events-none absolute inset-0" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_55%_45%_at_50%_0%,rgba(255,255,255,0.06),transparent_100%)]"
+        />
+        <div className="relative z-10 mx-auto max-w-5xl px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -607,7 +825,7 @@ export function DataPortfolio() {
                 viewport={{ once: true, amount: 0.2 }}
                 variants={reveal}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="rounded-xl border border-white/10 bg-[#0F0F0F] p-6"
+                className="rounded-xl border border-white/10 bg-[#0D0D0D]/90 p-6 backdrop-blur-sm"
               >
                 <h3 className="text-xs font-semibold tracking-wider text-zinc-400 uppercase">
                   {group.title}
@@ -625,10 +843,13 @@ export function DataPortfolio() {
               </motion.div>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 03 · TRAJETÓRIA COM LOGOS OFICIAIS */}
-        <section id="trajetoria" className="border-b border-white/10 py-20 md:py-28">
+      {/* SECTION 4: TRAJETÓRIA (Custom Vertical Architectural Columns Background) */}
+      <section id="trajetoria" className="relative overflow-hidden border-b border-white/10 py-20 md:py-28">
+        <div aria-hidden="true" className="bg-section-columns pointer-events-none absolute inset-0" />
+        <div className="relative z-10 mx-auto max-w-5xl px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -653,7 +874,7 @@ export function DataPortfolio() {
                 viewport={{ once: true, amount: 0.2 }}
                 variants={reveal}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-xl border border-white/10 bg-[#0F0F0F] p-6 transition-colors hover:border-white/25"
+                className="rounded-xl border border-white/10 bg-[#0D0D0D]/90 p-6 backdrop-blur-sm transition-colors hover:border-white/25"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex items-center gap-4">
@@ -688,14 +909,14 @@ export function DataPortfolio() {
             ))}
           </div>
 
-          {/* Formação & Certificações — visível direto no scroll */}
+          {/* Formação & Certificações */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
             variants={reveal}
             transition={{ duration: 0.5 }}
-            className="mt-12 rounded-xl border border-white/10 bg-[#0F0F0F] p-6"
+            className="mt-10 rounded-xl border border-white/10 bg-[#0D0D0D]/90 p-6 backdrop-blur-sm"
           >
             <div className="mb-5 flex items-center gap-2.5">
               <GraduationCap className="h-4 w-4 text-zinc-400" />
@@ -718,10 +939,13 @@ export function DataPortfolio() {
               ))}
             </div>
           </motion.div>
-        </section>
+        </div>
+      </section>
 
-        {/* 04 · PROJETOS */}
-        <section id="projetos" className="border-b border-white/10 py-20 md:py-28">
+      {/* SECTION 5: PROJETOS (Custom Diagonal Texture + 5 Live/Commercial/Corporate Cards) */}
+      <section id="projetos" className="relative overflow-hidden border-b border-white/10 py-20 md:py-28">
+        <div aria-hidden="true" className="bg-section-diagonal pointer-events-none absolute inset-0" />
+        <div className="relative z-10 mx-auto max-w-5xl px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -732,10 +956,10 @@ export function DataPortfolio() {
           >
             <div>
               <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                Projetos
+                Projetos &amp; Cases
               </h2>
               <p className="mt-3 text-sm text-zinc-400 sm:text-base">
-                Aplicações publicadas e repositórios abertos no GitHub.
+                Sistemas públicos no ar, produto comercial privado e arquiteturas corporativas em produção.
               </p>
             </div>
             <a
@@ -749,21 +973,30 @@ export function DataPortfolio() {
             </a>
           </motion.div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
             {PROJECTS.map((proj, idx) => (
               <motion.article
-                key={proj.title}
+                key={proj.id}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.15 }}
                 variants={reveal}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#0F0F0F] p-6 transition-colors hover:border-white/25"
+                transition={{ duration: 0.45, delay: idx * 0.07 }}
+                className={`flex flex-col justify-between rounded-xl border border-white/10 bg-[#0D0D0D]/95 p-6 backdrop-blur-sm transition-colors hover:border-white/25 ${
+                  proj.spanTwo ? "md:col-span-2" : ""
+                }`}
               >
                 <div>
-                  <span className="font-mono-data text-[11px] text-zinc-500">{proj.badge}</span>
-                  <h3 className="mt-2 text-base font-semibold text-white">{proj.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">{proj.description}</p>
+                  <ProjectVisual id={proj.id} />
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono-data rounded border border-white/15 bg-[#050505] px-2 py-0.5 text-[10px] tracking-wider text-zinc-300">
+                      {proj.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-3 text-lg font-semibold text-white">{proj.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{proj.description}</p>
                 </div>
 
                 <div className="mt-6">
@@ -778,43 +1011,71 @@ export function DataPortfolio() {
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-4 border-t border-white/10 pt-4 text-xs font-medium">
+                  <div className="flex flex-wrap items-center gap-4 border-t border-white/10 pt-4 text-xs font-medium">
                     {proj.liveUrl && (
                       <a
                         href={proj.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-white transition-opacity hover:opacity-80"
+                        className="inline-flex items-center gap-1.5 text-white transition-opacity hover:opacity-80"
                       >
-                        Demo ao vivo
+                        Abrir site ao vivo
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     )}
-                    <a
-                      href={proj.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-zinc-400 transition-colors hover:text-white"
-                    >
-                      GitHub
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    {proj.repoUrl && (
+                      <a
+                        href={proj.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-zinc-400 transition-colors hover:text-white"
+                      >
+                        Código no GitHub
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                    {proj.accessType === "commercial" && (
+                      <span className="inline-flex items-center gap-1.5 text-zinc-400">
+                        <Lock className="h-3.5 w-3.5" />
+                        {proj.accessNote}
+                      </span>
+                    )}
+                    {proj.accessType === "confidential" && (
+                      <span className="inline-flex items-center gap-1.5 text-zinc-500">
+                        <ShieldCheck className="h-3.5 w-3.5" />
+                        {proj.accessNote}
+                      </span>
+                    )}
                   </div>
                 </div>
               </motion.article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 05 · CONTATO */}
-        <section id="contato" className="py-20 md:py-28">
+      {/* SECTION 6: CONTATO (Concentric Arcs Background closing visual motif) */}
+      <section id="contato" className="relative overflow-hidden py-20 md:py-28">
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]"
+          viewBox="0 0 1200 420"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+        >
+          <circle cx="600" cy="440" r="240" stroke="white" strokeWidth="1" />
+          <circle cx="600" cy="440" r="360" stroke="white" strokeWidth="1" />
+          <circle cx="600" cy="440" r="480" stroke="white" strokeWidth="1" />
+        </svg>
+
+        <div className="relative z-10 mx-auto max-w-5xl px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             variants={reveal}
             transition={{ duration: 0.5 }}
-            className="rounded-xl border border-white/10 bg-[#0F0F0F] p-8 sm:p-10"
+            className="rounded-xl border border-white/10 bg-[#0D0D0D]/90 p-8 backdrop-blur-sm sm:p-10"
           >
             <h2 className="text-3xl font-semibold tracking-tight text-white">Contato</h2>
             <p className="mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
@@ -854,8 +1115,8 @@ export function DataPortfolio() {
               <span>Curitiba, Paraná — Brasil</span>
             </div>
           </motion.div>
-        </section>
-      </main>
+        </div>
+      </section>
 
       {/* FOOTER */}
       <footer className="border-t border-white/10 py-8">

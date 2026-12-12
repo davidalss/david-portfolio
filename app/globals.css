@@ -26,8 +26,83 @@ body {
   font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Smooth GPU-accelerated hero wave loop */
+@keyframes waveDriftSlow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-4%, 10px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes waveDriftAlt {
+  0% {
+    transform: translate3d(-3%, 6px, 0);
+  }
+  50% {
+    transform: translate3d(2%, -8px, 0);
+  }
+  100% {
+    transform: translate3d(-3%, 6px, 0);
+  }
+}
+
+.animate-wave-slow {
+  animation: waveDriftSlow 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wave-alt {
+  animation: waveDriftAlt 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Custom architectural section backgrounds (monochrome, 60fps pure CSS) */
+.bg-section-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+}
+
+.bg-section-mesh {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);
+}
+
+.bg-section-columns {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 96px 100%;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+.bg-section-diagonal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 22px
+  );
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 25%, transparent 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-wave-slow,
+  .animate-wave-alt {
+    animation: none;
   }
 }
