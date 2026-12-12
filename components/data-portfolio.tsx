@@ -250,7 +250,7 @@ const PROJECTS: ProjectItem[] = [
     description:
       "Plataforma institucional moderna voltada a atendimento clínico, apresentação de especialidades, conversão de agendamentos e performance responsiva em Next.js + Tailwind CSS.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "SEO"],
-    liveUrl: "https://sandralopes.vercel.app",
+    liveUrl: "https://psicologasandralopes.vercel.app",
   },
 ]
 
@@ -464,7 +464,7 @@ function ProjectVisual({ id }: { id: ProjectVisualKey }) {
         <span className="text-white">LIVE</span>
       </div>
       <div className="rounded border border-white/10 bg-[#121212] p-3">
-        <div className="font-mono-data text-[10px] text-zinc-400">sandralopes.vercel.app</div>
+        <div className="font-mono-data text-[10px] text-zinc-400">psicologasandralopes.vercel.app</div>
         <div className="mt-1 text-xs font-medium text-white">
           Atendimento Clínico · Especialidades · Agendamento
         </div>
