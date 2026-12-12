@@ -1,5 +1,5 @@
-import { EditorialPortfolio } from "@/components/editorial-portfolio"
+import { DataPortfolio } from "@/components/data-portfolio"
 
 export default function HomePage() {
-  return <EditorialPortfolio />
+  return <DataPortfolio />
 }

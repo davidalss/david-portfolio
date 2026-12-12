@@ -1,39 +1,16 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Outfit, Work_Sans, Playfair_Display, JetBrains_Mono } from "next/font/google"
+import { GeistSans } from "geist/font/sans"
+import { GeistMono } from "geist/font/mono"
 import "./globals.css"
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
-})
-
-const workSans = Work_Sans({
-  subsets: ["latin"],
-  variable: "--font-work",
-  display: "swap",
-})
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-})
-
 export const metadata: Metadata = {
-  title: "David Pedro — Analista de Dados Pleno | BI, ETL, Lakehouse & Automação",
+  title: "David Alisson — Analista de Dados Pleno | BI, ETL, Lakehouse & Automação",
   description:
-    "Analista de Dados Pleno em Curitiba - PR. Engenharia de pipelines ETL/ELT, arquitetura Lakehouse, Power BI, Qlik, RPA, APIs REST, Docker e CI/CD.",
+    "Analista de Dados Pleno na LG Electronics. Engenharia de pipelines ETL/ELT, arquitetura Lakehouse, Databricks, Power BI, Qlik, RPA, APIs REST, Docker e CI/CD.",
   keywords: [
     "Analista de Dados Pleno",
-    "Engenharia de Dados",
+    "Data Analytics",
     "Python",
     "SQL",
     "Databricks",
@@ -44,11 +21,11 @@ export const metadata: Metadata = {
     "Docker",
     "CI/CD",
   ],
-  authors: [{ name: "David Pedro" }],
+  authors: [{ name: "David Alisson" }],
   openGraph: {
-    title: "David Pedro — Analista de Dados Pleno",
+    title: "David Alisson — Analista de Dados Pleno",
     description:
-      "Pipelines de dados, arquitetura Lakehouse, BI executivo, RPA via APIs REST e serviços em Docker com CI/CD.",
+      "Engenharia de pipelines, Lakehouse, Databricks, Power BI, Qlik, RPA via APIs REST, Docker e CI/CD.",
     type: "website",
   },
 }
@@ -61,9 +38,9 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${outfit.variable} ${workSans.variable} ${playfair.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${GeistSans.variable} ${GeistMono.variable} dark scroll-smooth`}
     >
-      <body className="bg-[#120E0B] text-[#F5EFE6] antialiased selection:bg-[#F37021]/30 selection:text-[#F5EFE6]">
+      <body className="bg-[#0A0A0A] font-sans text-[#FAFAFA] antialiased selection:bg-white/20 selection:text-white">
         {children}
       </body>
     </html>
