@@ -252,8 +252,8 @@ const PROJECTS = [
 ]
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0 },
+  hidden: { opacity: 0, y: 20, filter: "blur(6px)" },
+  visible: { opacity: 1, y: 0, filter: "blur(0px)" },
 }
 
 export function DataPortfolio() {
@@ -262,21 +262,27 @@ export function DataPortfolio() {
   const TabIcon = currentTab.icon
 
   return (
-    <div id="inicio" className="min-h-screen bg-[#0A0A0A] text-[#FAFAFA]">
-      {/* Sticky Minimal Navbar (nayetdet.dev style) */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md">
+    <div id="inicio" className="relative min-h-screen bg-[#0B0B18] text-[#FAFAFF]">
+      {/* Subtle Hermes Agent ambient Klein Blue glow (pure CSS, 0 JS cost) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[520px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(0,0,242,0.28),rgba(25,25,47,0.12)_55%,transparent_100%)]"
+      />
+
+      {/* Sticky Minimal Navbar (nayetdet.dev + Hermes Agent glass) */}
+      <header className="sticky top-0 z-50 border-b border-white/15 bg-[#0B0B18]/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3.5">
           <a
             href="#inicio"
             className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white transition-opacity hover:opacity-80"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-md border border-white/15 bg-[#141414] font-mono-data text-xs font-bold">
-              DA
+            <span className="flex h-7 w-7 items-center justify-center rounded-md border border-white/20 bg-[#141428] font-mono-data text-xs font-bold text-[#6B8AFF]">
+              &lt;/&gt;
             </span>
             <span>David Alisson</span>
           </a>
 
-          <nav aria-label="Navegação" className="hidden items-center gap-6 text-sm text-zinc-400 md:flex">
+          <nav aria-label="Navegação" className="hidden items-center gap-6 text-sm text-[#A5A8C4] md:flex">
             <a href="#sobre" className="transition-colors hover:text-white">
               Sobre
             </a>
@@ -291,7 +297,7 @@ export function DataPortfolio() {
             </a>
             <a
               href="#contato"
-              className="rounded-md border border-white/15 bg-white px-3.5 py-1.5 text-xs font-semibold text-black transition-colors hover:bg-zinc-200"
+              className="rounded-md border border-white/25 bg-[#0000F2] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1A24FF]"
             >
               Contato
             </a>
@@ -299,27 +305,27 @@ export function DataPortfolio() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6">
+      <main className="relative z-10 mx-auto max-w-5xl px-6">
         {/* HERO + DATA TELEMETRY PANEL */}
-        <section className="border-b border-white/10 py-16 md:py-24">
+        <section className="border-b border-white/15 py-16 md:py-24">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <motion.div
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-7"
             >
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#141414] px-3 py-1 text-xs text-zinc-300">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#141428]/90 px-3 py-1 text-xs text-[#D4D7EE]">
+                <span className="h-2 w-2 rounded-full bg-[#4F6BFF] shadow-[0_0_8px_#4F6BFF]" />
                 <span>Analista de Dados Pleno @ LG Electronics</span>
               </div>
 
-              <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+              <h1 className="text-4xl font-semibold tracking-tight text-[#FAFAFF] sm:text-5xl">
                 David Alisson
               </h1>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#A5A8C4] sm:text-lg">
                 Engenharia de pipelines ETL/ELT, arquitetura Lakehouse, Business Intelligence
                 (Power BI e Qlik), RPA via APIs REST e serviços de dados em Docker com CI/CD.
               </p>
@@ -327,14 +333,14 @@ export function DataPortfolio() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href="#projetos"
-                  className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2.5 text-sm font-medium text-black transition-colors hover:bg-zinc-200"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-[#0000F2] px-4 py-2.5 text-sm font-medium text-white shadow-[0_0_24px_rgba(0,0,242,0.35)] transition-all hover:bg-[#1A24FF]"
                 >
                   Ver projetos
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <a
                   href="#trajetoria"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-[#141414] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-white/30"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
                 >
                   Experiência
                 </a>
@@ -344,7 +350,7 @@ export function DataPortfolio() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="rounded-md border border-white/10 bg-[#141414] p-2.5 text-zinc-400 transition-colors hover:border-white/25 hover:text-white"
+                    className="rounded-md border border-white/15 bg-[#141428] p-2.5 text-[#A5A8C4] transition-colors hover:border-[#4F6BFF] hover:text-white"
                   >
                     <Github className="h-4 w-4" />
                   </a>
@@ -353,14 +359,14 @@ export function DataPortfolio() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="rounded-md border border-white/10 bg-[#141414] p-2.5 text-zinc-400 transition-colors hover:border-white/25 hover:text-white"
+                    className="rounded-md border border-white/15 bg-[#141428] p-2.5 text-[#A5A8C4] transition-colors hover:border-[#4F6BFF] hover:text-white"
                   >
                     <Linkedin className="h-4 w-4" />
                   </a>
                   <a
                     href="mailto:david.alisson92@outlook.com"
                     aria-label="E-mail"
-                    className="rounded-md border border-white/10 bg-[#141414] p-2.5 text-zinc-400 transition-colors hover:border-white/25 hover:text-white"
+                    className="rounded-md border border-white/15 bg-[#141428] p-2.5 text-[#A5A8C4] transition-colors hover:border-[#4F6BFF] hover:text-white"
                   >
                     <Mail className="h-4 w-4" />
                   </a>
@@ -370,29 +376,29 @@ export function DataPortfolio() {
 
             {/* Right: Crisp Data Analytics Visual Panel */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-xl border border-white/10 bg-[#141414] p-5 lg:col-span-5"
+              initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-xl border border-white/15 bg-[#141428]/90 p-5 shadow-[0_0_40px_rgba(0,0,242,0.12)] lg:col-span-5"
             >
               <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="font-mono-data text-xs text-zinc-400">DATA OPS · OVERVIEW</span>
-                <span className="font-mono-data text-[11px] text-emerald-400">CURITIBA, PR</span>
+                <span className="font-mono-data text-xs text-[#A5A8C4]">DATA OPS · OVERVIEW</span>
+                <span className="font-mono-data text-[11px] text-[#6B8AFF]">CURITIBA, PR</span>
               </div>
 
               <div className="space-y-3.5">
                 {PIPELINE_BARS.map((bar, i) => (
                   <div key={bar.label}>
                     <div className="mb-1.5 flex items-center justify-between text-xs">
-                      <span className="text-zinc-300">{bar.label}</span>
-                      <span className="font-mono-data text-[11px] text-zinc-400">{bar.tag}</span>
+                      <span className="text-[#E2E4F5]">{bar.label}</span>
+                      <span className="font-mono-data text-[11px] text-[#6B8AFF]">{bar.tag}</span>
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${bar.pct}%` }}
-                        transition={{ duration: 0.8, delay: 0.2 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                        className="h-full rounded-full bg-white"
+                        transition={{ duration: 0.85, delay: 0.25 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                        className="h-full rounded-full bg-gradient-to-r from-[#0000F2] to-[#6B8AFF]"
                       />
                     </div>
                   </div>
@@ -401,11 +407,11 @@ export function DataPortfolio() {
 
               <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
                 <div className="flex items-center gap-3">
-                  <img src="/logos/lg.png" alt="LG Electronics" className="h-5 w-auto object-contain opacity-90" />
-                  <img src="/logos/wap.png" alt="WAP" className="h-5 w-5 rounded bg-white object-contain p-0.5 opacity-90" />
-                  <img src="/logos/agp.png" alt="AGP Group" className="h-5 w-5 rounded bg-white object-contain p-0.5 opacity-90" />
+                  <img src="/logos/lg.png" alt="LG Electronics" className="h-5 w-auto object-contain opacity-95" />
+                  <img src="/logos/wap.png" alt="WAP" className="h-5 w-5 rounded bg-white object-contain p-0.5 opacity-95" />
+                  <img src="/logos/agp.png" alt="AGP Group" className="h-5 w-5 rounded bg-white object-contain p-0.5 opacity-95" />
                 </div>
-                <span className="font-mono-data text-[11px] text-zinc-500">2021 – 2026</span>
+                <span className="font-mono-data text-[11px] text-[#8E92B2]">2021 – 2026</span>
               </div>
             </motion.div>
           </div>
@@ -421,17 +427,17 @@ export function DataPortfolio() {
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.2 }}
                   variants={fadeUp}
-                  transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  className="rounded-xl border border-white/10 bg-[#141414] p-4 transition-colors hover:border-white/20"
+                  transition={{ duration: 0.45, delay: idx * 0.07 }}
+                  className="rounded-xl border border-white/15 bg-[#141428]/85 p-4 transition-colors hover:border-[#4F6BFF]/70"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono-data text-2xl font-semibold text-white">
                       {kpi.value}
                     </span>
-                    <Icon className="h-4 w-4 text-zinc-500" />
+                    <Icon className="h-4 w-4 text-[#6B8AFF]" />
                   </div>
-                  <p className="mt-1 text-xs font-medium text-zinc-200">{kpi.label}</p>
-                  <p className="mt-0.5 text-[11px] text-zinc-500">{kpi.detail}</p>
+                  <p className="mt-1 text-xs font-medium text-[#E2E4F5]">{kpi.label}</p>
+                  <p className="mt-0.5 text-[11px] text-[#9EA4C8]">{kpi.detail}</p>
                 </motion.div>
               )
             })}
@@ -463,14 +469,14 @@ export function DataPortfolio() {
                     aria-selected={isActive}
                     onClick={() => setActiveTab(key)}
                     className={`relative cursor-pointer rounded-md px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
-                      isActive ? "text-black" : "text-zinc-400 hover:text-white"
+                      isActive ? "text-white" : "text-[#A5A8C4] hover:text-white"
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="activePillarTab"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                        className="absolute inset-0 rounded-md bg-white"
+                        className="absolute inset-0 rounded-md border border-white/25 bg-[#0000F2]"
                       />
                     )}
                     <span className="relative z-10">{TABS[key].label}</span>
@@ -479,7 +485,7 @@ export function DataPortfolio() {
               })}
             </div>
 
-            <div className="mt-5 rounded-xl border border-white/10 bg-[#141414] p-6 sm:p-7">
+            <div className="mt-5 rounded-xl border border-white/15 bg-[#141428]/85 p-6 sm:p-7">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeTab}
@@ -549,7 +555,7 @@ export function DataPortfolio() {
                   viewport={{ once: true, amount: 0.2 }}
                   variants={fadeUp}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="rounded-xl border border-white/10 bg-[#141414] p-5"
+                  className="rounded-xl border border-white/15 bg-[#141428]/85 p-5"
                 >
                   <h3 className="text-xs font-semibold tracking-wider text-zinc-400 uppercase">
                     {group.title}
@@ -595,7 +601,7 @@ export function DataPortfolio() {
                   viewport={{ once: true, amount: 0.2 }}
                   variants={fadeUp}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className="rounded-xl border border-white/10 bg-[#141414] p-6 transition-colors hover:border-white/20"
+                  className="rounded-xl border border-white/15 bg-[#141428]/85 p-6 transition-colors hover:border-[#4F6BFF]/60"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-center gap-4">
@@ -672,7 +678,7 @@ export function DataPortfolio() {
                   viewport={{ once: true, amount: 0.2 }}
                   variants={fadeUp}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#141414] p-6 transition-colors hover:border-white/25"
+                  className="flex flex-col justify-between rounded-xl border border-white/15 bg-[#141428]/85 p-6 transition-colors hover:border-[#4F6BFF]/60"
                 >
                   <div>
                     <span className="font-mono-data text-[11px] text-zinc-400">{proj.badge}</span>
@@ -731,10 +737,10 @@ export function DataPortfolio() {
             viewport={{ once: true, amount: 0.2 }}
             variants={fadeUp}
             transition={{ duration: 0.45 }}
-            className="rounded-xl border border-white/10 bg-[#141414] p-8 sm:p-10"
+            className="rounded-xl border border-white/15 bg-[#141428]/85 p-8 sm:p-10"
           >
             <h2 className="text-2xl font-semibold tracking-tight text-white">Contato</h2>
-            <p className="mt-2 max-w-xl text-sm text-zinc-400">
+            <p className="mt-2 max-w-xl text-sm text-[#A5A8C4]">
               Para oportunidades, projetos em dados/automação ou trocas técnicas, fale direto por
               e-mail ou LinkedIn.
             </p>
@@ -742,7 +748,7 @@ export function DataPortfolio() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="mailto:david.alisson92@outlook.com"
-                className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2.5 text-sm font-medium text-black transition-colors hover:bg-zinc-200"
+                className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-[#0000F2] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1A24FF]"
               >
                 <Mail className="h-4 w-4" />
                 david.alisson92@outlook.com

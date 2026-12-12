@@ -40,7 +40,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${GeistSans.variable} ${GeistMono.variable} dark scroll-smooth`}
     >
-      <body className="bg-[#0A0A0A] font-sans text-[#FAFAFA] antialiased selection:bg-white/20 selection:text-white">
+      <body className="bg-[#0B0B18] font-sans text-[#FAFAFF] antialiased selection:bg-[#0000F2]/50 selection:text-white">
         {children}
       </body>
     </html>
