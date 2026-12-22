@@ -1,108 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050505;
-  --surface: #0f0f0f;
-  --surface-elevated: #161616;
-  --foreground: #ffffff;
-  --muted-foreground: #a1a1aa;
-  --border: rgba(255, 255, 255, 0.1);
+  --background: #060606;
+  --surface: #0e0d0c;
+  --surface-elevated: #171412;
+  --foreground: #f5f5f4;
+  --muted-foreground: #a8a29e;
+  --border: rgba(255, 255, 255, 0.09);
+  --accent: #f59e0b;
+  --accent-strong: #ea580c;
+  --accent-soft: rgba(245, 158, 11, 0.16);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #050505;
-  color: #ffffff;
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  background-color: #050505;
-  color: #ffffff;
-  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: clip;
+  max-width: 100%;
+  min-height: 100vh;
+}
+
+/* Firefox-only thin scrollbar (isolated so Chromium/Edge keeps ::-webkit-scrollbar without arrows) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #f59e0b #0a0908;
+  }
+}
+
+/* Chromium / Edge / Safari: single thin amber-to-orange scrollbar with zero arrow buttons */
+html::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #090807;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 45%, #ea580c 100%);
+  border-radius: 9999px;
+  border: 2px solid #090807;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 45%, #f97316 100%);
+}
+
+html::-webkit-scrollbar-button,
+html::-webkit-scrollbar-button:single-button,
+html::-webkit-scrollbar-button:start:decrement,
+html::-webkit-scrollbar-button:end:increment {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+html::-webkit-scrollbar-corner {
+  background: #090807;
 }
 
 .font-mono-data {
   font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Smooth GPU-accelerated hero wave loop */
-@keyframes waveDriftSlow {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(-4%, 10px, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
+.amber-glow-text {
+  background: linear-gradient(90deg, #fde68a 0%, #f59e0b 50%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-@keyframes waveDriftAlt {
-  0% {
-    transform: translate3d(-3%, 6px, 0);
-  }
-  50% {
-    transform: translate3d(2%, -8px, 0);
-  }
-  100% {
-    transform: translate3d(-3%, 6px, 0);
-  }
-}
-
-.animate-wave-slow {
-  animation: waveDriftSlow 16s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-wave-alt {
-  animation: waveDriftAlt 22s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Custom architectural section backgrounds (monochrome, 60fps pure CSS) */
 .bg-section-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+  background-image: radial-gradient(rgba(245, 158, 11, 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
 }
 
 .bg-section-mesh {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);
+    linear-gradient(to right, rgba(245, 158, 11, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 158, 11, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 28%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 28%, transparent 100%);
 }
 
-.bg-section-columns {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 96px 100%;
-  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-}
-
-.bg-section-diagonal {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 255, 255, 0.03) 0px,
-    rgba(255, 255, 255, 0.03) 1px,
-    transparent 1px,
-    transparent 22px
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 158, 11, 0.28) 35%,
+    rgba(234, 88, 12, 0.35) 50%,
+    rgba(245, 158, 11, 0.28) 65%,
+    transparent 100%
   );
-  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 25%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 25%, transparent 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-wave-slow,
-  .animate-wave-alt {
-    animation: none;
   }
 }

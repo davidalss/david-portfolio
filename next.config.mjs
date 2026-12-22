@@ -9,10 +9,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // Disable Next.js development indicators
-  devIndicators: {
-    position: 'bottom-right',
-  },
+  // Disable Next.js development indicators completely
+  devIndicators: false,
   // Disable development overlays
   experimental: {
     optimizeCss: false,

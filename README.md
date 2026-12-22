@@ -1,6 +1,6 @@
-# David Pedro - Portfolio
+# David Alisson — Portfolio
 
-Portfolio profissional de David Pedro, Analista de TI & Desenvolvedor Full-Stack.
+Portfólio profissional de David Alisson, Analista de Dados Pleno (ETL, Banco de Dados, IA com LLM/RAG, Power BI, Qlik, APIs REST, Docker e CI/CD).
 
 ## 🚀 Deploy no Vercel
 
@@ -103,7 +103,7 @@ O projeto está configurado com:
 
 ## 📄 Licença
 
-© 2025 David Pedro. All rights reserved.
+© 2026 David Alisson. All rights reserved.
 
 ## 📞 Contato
 

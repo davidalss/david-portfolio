@@ -5,27 +5,31 @@ import { GeistMono } from "geist/font/mono"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "David Alisson — Analista de Dados Pleno | BI, ETL, Lakehouse & Automação",
+  metadataBase: new URL("https://davidalisson.vercel.app"),
+  title: "David Alisson · Dados, APIs & IA",
   description:
-    "Analista de Dados Pleno na LG Electronics. Engenharia de pipelines ETL/ELT, arquitetura Lakehouse, Databricks, Power BI, Qlik, RPA, APIs REST, Docker e CI/CD.",
+    "Analista de Dados Pleno na LG Electronics em Curitiba. Banco de dados central em MySQL, pipelines de ETL em Python e SQL, APIs REST, dashboards em Power BI e Qlik, e assistentes com LLM e RAG determinístico.",
   keywords: [
+    "David Alisson",
     "Analista de Dados Pleno",
-    "Data Analytics",
+    "Engenharia de Dados",
     "Python",
     "SQL",
-    "Databricks",
-    "Lakehouse",
+    "MySQL",
+    "ETL",
+    "LLM",
+    "RAG",
     "Power BI",
     "Qlik",
-    "RPA",
+    "APIs REST",
     "Docker",
     "CI/CD",
   ],
   authors: [{ name: "David Alisson" }],
   openGraph: {
-    title: "David Alisson — Analista de Dados Pleno",
+    title: "David Alisson | Analista de Dados Pleno",
     description:
-      "Engenharia de pipelines, Lakehouse, Databricks, Power BI, Qlik, RPA via APIs REST, Docker e CI/CD.",
+      "Banco de dados central, pipelines de ETL em Python e SQL, APIs REST, LLMs com RAG determinístico, Power BI, Qlik e Docker.",
     type: "website",
   },
 }
@@ -40,7 +44,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${GeistSans.variable} ${GeistMono.variable} dark scroll-smooth`}
     >
-      <body className="bg-[#050505] font-sans text-white antialiased selection:bg-white selection:text-black">
+      <body className="bg-[#060606] font-sans text-stone-100 antialiased selection:bg-amber-500/30 selection:text-amber-100">
         {children}
       </body>
     </html>

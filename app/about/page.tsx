@@ -5,8 +5,9 @@ import { Education } from "@/components/education"
 import { Languages } from "@/components/languages"
 
 export const metadata = {
-  title: "About - David Pedro",
-  description: "Learn more about my experience, skills, and background in full-stack development and automation.",
+  title: "Sobre · David Alisson",
+  description: "Trajetória e experiência técnica de David Alisson em dados, ETL, APIs REST e IA aplicada.",
+  robots: { index: false, follow: false },
 }
 
 export default function AboutPage() {

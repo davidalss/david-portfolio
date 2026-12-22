@@ -3,8 +3,9 @@ import { ContactForm } from "@/components/contact-form"
 import { ContactInfo } from "@/components/contact-info"
 
 export const metadata = {
-  title: "Contact - David Pedro",
-  description: "Get in touch for opportunities, collaborations, or just to say hello.",
+  title: "Contato · David Alisson",
+  description: "Entre em contato com David Alisson para oportunidades em dados, APIs e IA aplicada.",
+  robots: { index: false, follow: false },
 }
 
 export default function ContactPage() {
